@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ideal Admin Login | The Royal Bakery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Cormorant+Garamond:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #534B49;
+            /* Dark Brown */
+            --accent: #C59D67;
+            /* Gold/Tan */
+            --bg: #F2F1EF;
+            /* Off-white */
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg);
+        }
+
+        .bg-royal {
+            background-color: var(--primary);
+        }
+
+        .text-accent {
+            color: var(--accent);
+        }
+
+        .btn-royal {
+            background-color: var(--primary);
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .btn-royal:hover {
+            background-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(197, 157, 103, 0.2);
+        }
+
+        .login-card {
+            border-radius: 2.5rem;
+            box-shadow: 0 40px 100px -20px rgba(83, 75, 73, 0.15);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-6">
+
+    <div class="login-card w-full max-w-md bg-white overflow-hidden flex flex-col">
+        <div class="bg-royal p-12 text-center relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 w-40 h-40 bg-white/5 rounded-full blur-3xl"></div>
+            <div
+                class="w-20 h-20 bg-white/5 rounded-2xl flex items-center justify-center text-accent mx-auto mb-6 border border-white/10 backdrop-blur-md">
+                <i class="fas fa-crown text-3xl"></i>
+            </div>
+            <h1 class="font-serif text-4xl text-white font-bold tracking-tight">IDEAL ADMIN</h1>
+            <p class="text-white/40 text-[10px] font-bold uppercase tracking-[0.4em] mt-2">Management Portal</p>
+        </div>
+
+        <form id="login-form" class="p-12 space-y-8">
+            <div id="error-msg"
+                class="hidden bg-red-50 text-red-500 p-4 rounded-xl text-[10px] font-bold text-center border border-red-100 uppercase tracking-widest">
+                Authentication Failed
+            </div>
+
+            <div class="space-y-3">
+                <label class="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] ml-1">Username</label>
+                <div class="relative">
+                    <i class="fas fa-user absolute left-6 top-4 text-gray-300"></i>
+                    <input type="text" id="username" placeholder="admin" required
+                        class="w-full bg-gray-50 border border-gray-200 rounded-2xl pl-14 pr-6 py-4 focus:ring-2 focus:ring-[#C59D67] focus:border-[#C59D67] transition-all outline-none text-sm font-semibold">
+                </div>
+            </div>
+
+            <div class="space-y-3">
+                <label class="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] ml-1">Password</label>
+                <div class="relative">
+                    <i class="fas fa-lock absolute left-6 top-4 text-gray-300"></i>
+                    <input type="password" id="password" placeholder="••••••••" required
+                        class="w-full bg-gray-50 border border-gray-200 rounded-2xl pl-14 pr-6 py-4 focus:ring-2 focus:ring-[#C59D67] focus:border-[#C59D67] transition-all outline-none text-sm font-semibold">
+                </div>
+            </div>
+
+            <button type="submit"
+                class="btn-royal w-full py-5 rounded-2xl font-bold text-[11px] tracking-[0.3em] shadow-2xl flex items-center justify-center gap-4 mt-4">
+                LOGIN TO CONSOLE <i class="fas fa-arrow-right text-[10px]"></i>
+            </button>
+        </form>
+
+        <div class="p-8 text-center border-t border-gray-50">
+            <p class="text-gray-300 text-[9px] font-bold uppercase tracking-[0.3em]">© 2024 Ideal Royal Bakery</p>
+        </div>
+    </div>
+
+    <script>
+        const loginForm = document.getElementById('login-form');
+        const errorMsg = document.getElementById('error-msg');
+
+        loginForm.onsubmit = (e) => {
+            e.preventDefault();
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+
+            if (user === 'admin' && pass === 'admin123') {
+                localStorage.setItem('idealAdminLoggedIn', 'true');
+                window.location.href = 'admin.html';
+            } else {
+                errorMsg.classList.remove('hidden');
+                setTimeout(() => errorMsg.classList.add('hidden'), 3000);
+            }
+        };
+
+        if (localStorage.getItem('idealAdminLoggedIn') === 'true') {
+            window.location.href = 'admin.html';
+        }
+    </script>
+</body>
+
+</html>

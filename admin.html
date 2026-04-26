@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ideal Admin | Royal Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Cormorant+Garamond:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #F2F1EF;
+            color: #534B49;
+        }
+
+        .sidebar {
+            background-color: #534B49;
+        }
+
+        .active-nav {
+            background-color: #C59D67;
+            color: white !important;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 10px 40px rgba(83, 75, 73, 0.05);
+        }
+
+        .modal {
+            display: none;
+            background: rgba(83, 75, 73, 0.6);
+            backdrop-filter: blur(8px);
+        }
+
+        .btn-navy {
+            background-color: #534B49;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .btn-navy:hover {
+            background-color: #C59D67;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(197, 157, 103, 0.2);
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 22px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #E2E8F0;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: #C59D67;
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(22px);
+        }
+    </style>
+    <script>
+        if (localStorage.getItem('idealAdminLoggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+    </script>
+</head>
+
+<body class="flex min-h-screen">
+
+    <!-- Sidebar -->
+    <aside class="sidebar w-80 text-white/40 flex flex-col hidden lg:flex border-r border-white/5">
+        <div class="p-10 flex items-center gap-4">
+            <div
+                class="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center text-accent border border-white/10">
+                <i class="fas fa-crown text-xl"></i>
+            </div>
+            <div>
+                <span class="font-serif text-2xl font-bold text-white tracking-tight">IDEAL ADMIN</span>
+                <p class="text-[9px] font-bold text-accent uppercase tracking-[0.4em] mt-1">Management</p>
+            </div>
+        </div>
+
+        <nav class="flex-grow mt-10 px-6 space-y-4">
+            <a href="#" class="flex items-center gap-5 py-5 px-6 rounded-2xl active-nav shadow-2xl">
+                <i class="fas fa-layer-group"></i>
+                <span class="font-bold text-[11px] uppercase tracking-widest">Inventory</span>
+            </a>
+            <a href="#"
+                class="flex items-center gap-5 py-5 px-6 rounded-2xl hover:text-white hover:bg-white/5 transition-all">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="font-bold text-[11px] uppercase tracking-widest">Orders</span>
+            </a>
+            <div class="pt-10 pb-4 px-6 text-[9px] font-bold text-white/20 uppercase tracking-[0.5em]">External</div>
+            <a href="index.html" target="_blank"
+                class="flex items-center gap-5 py-5 px-6 rounded-2xl hover:text-white hover:bg-white/5 transition-all">
+                <i class="fas fa-external-link-alt"></i>
+                <span class="font-bold text-[11px] uppercase tracking-widest">Live Site</span>
+            </a>
+            <button onclick="logout()"
+                class="w-full flex items-center gap-5 py-5 px-6 rounded-2xl text-red-400 hover:bg-red-500/10 transition-all">
+                <i class="fas fa-sign-out-alt"></i>
+                <span class="font-bold text-[11px] uppercase tracking-widest">Sign Out</span>
+            </button>
+        </nav>
+
+        <div class="p-10 border-t border-white/5">
+            <div class="flex items-center gap-4 p-5 bg-white/5 rounded-2xl border border-white/10">
+                <img src="https://ui-avatars.com/api/?name=Admin&background=B89150&color=fff"
+                    class="w-10 h-10 rounded-full border border-white/20">
+                <div>
+                    <p class="text-xs text-white font-bold">Royal Admin</p>
+                    <p class="text-[9px] font-bold text-green-500 uppercase tracking-widest mt-1">Authorized</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-grow flex flex-col overflow-hidden">
+        <header class="bg-white px-12 py-8 flex justify-between items-center border-b border-gray-100">
+            <div>
+                <h2 class="font-serif text-4xl text-primary font-bold tracking-tight">Royal Inventory</h2>
+                <p class="text-[10px] font-bold text-gray-400 uppercase tracking-[0.3em] mt-1">Manage your elite
+                    selection</p>
+            </div>
+            <div class="flex items-center gap-8">
+                <button onclick="openModal()"
+                    class="btn-navy px-12 py-4 rounded-xl font-bold text-[10px] tracking-[0.3em] shadow-2xl flex items-center gap-4">
+                    <i class="fas fa-plus"></i> ADD PRODUCT
+                </button>
+            </div>
+        </header>
+
+        <div class="overflow-y-auto p-12 flex-grow">
+            <!-- Stats -->
+            <div class="grid md:grid-cols-4 gap-10 mb-12">
+                <div class="bg-white p-10 rounded-[2.5rem] shadow-sm border border-gray-100 flex items-center gap-8">
+                    <div
+                        class="w-16 h-16 bg-navy text-accent rounded-2xl flex items-center justify-center text-2xl shadow-xl">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <div>
+                        <p class="text-[9px] font-bold text-gray-400 uppercase tracking-widest">Products</p>
+                        <h3 id="total-count" class="text-4xl font-bold text-primary tracking-tighter">0</h3>
+                    </div>
+                </div>
+                <div class="bg-white p-10 rounded-[2.5rem] shadow-sm border border-gray-100 flex items-center gap-8">
+                    <div
+                        class="w-16 h-16 bg-accent/10 text-accent rounded-2xl flex items-center justify-center text-2xl">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div>
+                        <p class="text-[9px] font-bold text-gray-400 uppercase tracking-widest">Bestsellers</p>
+                        <h3 id="popular-count" class="text-4xl font-bold text-primary tracking-tighter">0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="table-container p-6">
+                <table class="w-full">
+                    <thead>
+                        <tr class="border-b border-gray-50">
+                            <th
+                                class="px-8 py-6 text-left text-[9px] font-bold text-gray-400 uppercase tracking-widest">
+                                Product Info</th>
+                            <th
+                                class="px-8 py-6 text-left text-[9px] font-bold text-gray-400 uppercase tracking-widest">
+                                Category</th>
+                            <th
+                                class="px-8 py-6 text-left text-[9px] font-bold text-gray-400 uppercase tracking-widest">
+                                Price</th>
+                            <th
+                                class="px-8 py-6 text-center text-[9px] font-bold text-gray-400 uppercase tracking-widest">
+                                Featured</th>
+                            <th
+                                class="px-8 py-6 text-right text-[9px] font-bold text-gray-400 uppercase tracking-widest">
+                                Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="product-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div id="product-modal" class="modal fixed inset-0 z-[100] flex items-center justify-center p-10">
+        <div class="bg-white w-full max-w-2xl rounded-[3rem] shadow-2xl overflow-hidden">
+            <div class="bg-navy p-12 text-white flex justify-between items-start">
+                <div>
+                    <h3 id="modal-title" class="font-serif text-4xl font-bold tracking-tight">Add Item</h3>
+                    <p class="text-white/40 text-[10px] font-bold uppercase tracking-widest mt-2">New addition to legacy
+                    </p>
+                </div>
+                <button onclick="closeModal()"
+                    class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center hover:bg-white/10 transition-all">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <form id="product-form" class="p-12 space-y-10">
+                <input type="hidden" id="edit-id">
+                <div class="grid grid-cols-2 gap-10">
+                    <div class="space-y-3">
+                        <label class="text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">Name</label>
+                        <input type="text" id="p-name" required
+                            class="w-full bg-gray-50 border border-gray-200 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-accent focus:border-accent transition-all text-sm font-semibold outline-none">
+                    </div>
+                    <div class="space-y-3">
+                        <label
+                            class="text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">Category</label>
+                        <select id="p-category" required
+                            class="w-full bg-gray-50 border border-gray-200 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-accent focus:border-accent transition-all outline-none text-sm font-semibold">
+                            <option value="Milk Cakes">Milk Cakes</option>
+                            <option value="Sweets">Sweets</option>
+                            <option value="Cakes">Cakes</option>
+                            <option value="Biscuits">Biscuits</option>
+                            <option value="Savories">Savories</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-10">
+                    <div class="space-y-3">
+                        <label class="text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">Price
+                            (Rs.)</label>
+                        <input type="number" id="p-price" required
+                            class="w-full bg-gray-50 border border-gray-200 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-accent focus:border-accent transition-all text-sm font-semibold outline-none">
+                    </div>
+                    <div class="space-y-3">
+                        <label class="text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">Tag</label>
+                        <input type="text" id="p-tag" placeholder="Royal Signature"
+                            class="w-full bg-gray-50 border border-gray-200 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-accent focus:border-accent transition-all text-sm font-semibold outline-none">
+                    </div>
+                </div>
+                <div class="space-y-3">
+                    <label class="text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">Image URL</label>
+                    <input type="text" id="p-img" required
+                        class="w-full bg-gray-50 border border-gray-200 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-accent focus:border-accent transition-all text-sm font-semibold outline-none">
+                </div>
+                <div class="flex gap-4 pt-10">
+                    <button type="button" onclick="closeModal()"
+                        class="flex-grow py-6 rounded-2xl font-bold text-[10px] tracking-widest text-gray-400 bg-gray-50 hover:bg-gray-100 transition-all uppercase">Cancel</button>
+                    <button type="submit"
+                        class="flex-grow btn-navy py-6 rounded-2xl font-bold text-[10px] tracking-widest shadow-2xl uppercase">Save
+                        Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const initialData = {
+            categories: [
+                { name: 'Milk Cakes', icon: '🥛' },
+                { name: 'Sweets', icon: '🍬' },
+                { name: 'Cakes', icon: '🎂' },
+                { name: 'Biscuits', icon: '🍪' },
+                { name: 'Savories', icon: '🥨' }
+            ],
+            products: [
+                { id: 1, name: 'Royal Milk Cake', price: 1600, category: 'Milk Cakes', img: 'https://images.unsplash.com/photo-1516738901171-8eb4fc13bd20?w=500', tag: 'Royal Signature' },
+                { id: 2, name: 'Saffron Gulab Jamun', price: 1200, category: 'Sweets', img: 'https://images.unsplash.com/photo-1589119908995-c6837fa14848?w=500', tag: 'Pure Ghee' },
+                { id: 3, name: 'Elite Chocolate', price: 2500, category: 'Cakes', img: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500', tag: 'Premium' },
+                { id: 4, name: 'Butter Cookies', price: 800, category: 'Biscuits', img: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=500', tag: 'Artisan' }
+            ]
+        };
+
+        let siteData;
+        try {
+            siteData = JSON.parse(localStorage.getItem('idealSweetsData'));
+            if (!siteData || !siteData.products) throw new Error('Empty');
+        } catch (e) {
+            siteData = initialData;
+            localStorage.setItem('idealSweetsData', JSON.stringify(initialData));
+        }
+        const tableBody = document.getElementById('product-table-body');
+        const productForm = document.getElementById('product-form');
+        const modal = document.getElementById('product-modal');
+
+        function renderTable() {
+            tableBody.innerHTML = '';
+            let popularCount = 0;
+            siteData.products.forEach(p => {
+                if (p.tag === 'Royal Signature' || p.tag === 'Elite Choice') popularCount++;
+                const tr = document.createElement('tr');
+                tr.className = 'group border-b border-gray-50 hover:bg-gray-50/50 transition-all';
+                tr.innerHTML = `
+                    <td class="px-8 py-8">
+                        <div class="flex items-center gap-6">
+                            <img src="${p.img}" class="w-16 h-16 rounded-2xl object-cover shadow-md border-2 border-white group-hover:scale-110 transition-transform">
+                            <div>
+                                <span class="font-bold text-primary block text-sm tracking-tight">${p.name}</span>
+                                <span class="text-[9px] font-bold text-gray-300 uppercase tracking-widest">SKU: IDL-${1000 + p.id}</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-8 py-8">
+                        <span class="px-4 py-2 bg-gray-50 text-[9px] font-bold uppercase text-gray-400 tracking-widest rounded-xl">${p.category}</span>
+                    </td>
+                    <td class="px-8 py-8 font-bold text-primary text-lg">Rs. ${p.price.toLocaleString()}</td>
+                    <td class="px-8 py-8 text-center">
+                        <label class="switch">
+                            <input type="checkbox" ${p.tag === 'Royal Signature' ? 'checked' : ''} onchange="togglePopular(${p.id})">
+                            <span class="slider shadow-sm"></span>
+                        </label>
+                    </td>
+                    <td class="px-8 py-8">
+                        <div class="flex justify-end gap-3">
+                            <button onclick="editItem(${p.id})" class="w-10 h-10 rounded-xl bg-blue-50 text-blue-500 flex items-center justify-center hover:bg-blue-500 hover:text-white transition-all"><i class="fas fa-edit"></i></button>
+                            <button onclick="deleteItem(${p.id})" class="w-10 h-10 rounded-xl bg-red-50 text-red-500 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </td>
+                `;
+                tableBody.appendChild(tr);
+            });
+            document.getElementById('total-count').innerText = siteData.products.length;
+            document.getElementById('popular-count').innerText = popularCount;
+        }
+
+        function openModal(editId = null) {
+            modal.style.display = 'flex';
+            if (editId) {
+                const p = siteData.products.find(x => x.id === editId);
+                document.getElementById('modal-title').innerText = 'Edit Item';
+                document.getElementById('edit-id').value = p.id;
+                document.getElementById('p-name').value = p.name;
+                document.getElementById('p-price').value = p.price;
+                document.getElementById('p-category').value = p.category;
+                document.getElementById('p-tag').value = p.tag;
+                document.getElementById('p-img').value = p.img;
+            } else {
+                document.getElementById('modal-title').innerText = 'Add Item';
+                productForm.reset();
+                document.getElementById('edit-id').value = '';
+            }
+        }
+
+        function closeModal() { modal.style.display = 'none'; }
+
+        productForm.onsubmit = (e) => {
+            e.preventDefault();
+            const id = document.getElementById('edit-id').value;
+            const newProduct = {
+                id: id ? parseInt(id) : Date.now(),
+                name: document.getElementById('p-name').value,
+                price: parseInt(document.getElementById('p-price').value),
+                category: document.getElementById('p-category').value,
+                img: document.getElementById('p-img').value,
+                tag: document.getElementById('p-tag').value || 'New'
+            };
+            if (id) {
+                const idx = siteData.products.findIndex(x => x.id === parseInt(id));
+                siteData.products[idx] = newProduct;
+            } else {
+                siteData.products.unshift(newProduct);
+            }
+            saveData();
+            closeModal();
+        };
+
+        function deleteItem(id) {
+            if (confirm('Permanently remove this royal selection?')) {
+                siteData.products = siteData.products.filter(p => p.id !== id);
+                saveData();
+            }
+        }
+
+        function togglePopular(id) {
+            const p = siteData.products.find(x => x.id === id);
+            p.tag = p.tag === 'Royal Signature' ? 'Regular' : 'Royal Signature';
+            saveData();
+        }
+
+        function saveData() {
+            localStorage.setItem('idealSweetsData', JSON.stringify(siteData));
+            renderTable();
+            window.dispatchEvent(new Event('storage'));
+        }
+
+        function editItem(id) { openModal(id); }
+
+        function logout() {
+            localStorage.removeItem('idealAdminLoggedIn');
+            window.location.href = 'login.html';
+        }
+
+        window.onload = renderTable;
+    </script>
+</body>
+
+</html>

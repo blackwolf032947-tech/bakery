@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ideal Sweets | Premium Royal Bakery</title>
+
+    <!-- Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@300;400;600;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #534B49;   /* Dark Brown */
+            --accent: #C59D67;    /* Gold/Tan */
+            --bg: #F2F1EF;        /* Off-white */
+            --text: #534B49;
+            --sage: #5E7D73;      /* Sage Green */
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        .font-serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Smooth Scrollbar */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 10px;
+        }
+
+        /* Navbar */
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Slider */
+        .hero-slide {
+            opacity: 0;
+            transition: opacity 1s ease-in-out, transform 1.5s ease-in-out;
+            transform: scale(1.05);
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Product Cards */
+        .premium-card {
+            background: white;
+            border-radius: 2rem;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            overflow: hidden;
+        }
+
+        .premium-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 30px 60px -12px rgba(15, 23, 42, 0.12);
+        }
+
+        /* Cart Drawer */
+        #cart-drawer {
+            transform: translateX(100%);
+            transition: transform 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        #cart-drawer.open {
+            transform: translateX(0);
+        }
+
+        /* Proudly Faisalabad Badge */
+        .badge-rotate {
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Toast */
+        .toast {
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Search Suggestions */
+        #search-suggestions {
+            display: none;
+            max-height: 400px;
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+
+        #search-suggestions::-webkit-scrollbar {
+            display: none;
+        }
+
+        .btn-gold {
+            background: var(--accent);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-gold:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px -10px rgba(83, 75, 73, 0.4);
+        }
+
+        .filter-btn.active div {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .filter-btn.active span {
+            color: var(--primary);
+        }
+
+        /* NEW UI REFINEMENTS */
+        #cart-badge {
+            background-color: var(--accent);
+            color: white;
+            font-size: 10px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+            box-shadow: 0 2px 10px rgba(197, 157, 103, 0.3);
+        }
+
+        .star-gold {
+            color: var(--accent) !important;
+        }
+
+        .btn-refined {
+            background-color: white !important;
+            border: 1px solid rgba(83, 75, 73, 0.1) !important;
+            color: var(--primary) !important;
+            transition: all 0.3s ease;
+        }
+
+        .btn-refined:hover {
+            background-color: var(--accent) !important;
+            color: white !important;
+            border-color: var(--accent) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(197, 157, 103, 0.2);
+        }
+
+        .social-link {
+            color: white !important;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            transform: scale(1.15);
+            background-color: var(--sage);
+            border-color: var(--sage);
+            color: white !important;
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <!-- Toast -->
+    <div id="toast"
+        class="fixed bottom-10 left-1/2 -translate-x-1/2 z-[300] bg-[#5E7D73] text-white px-8 py-4 rounded-2xl shadow-2xl flex items-center gap-4 toast">
+        <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center text-white"><i
+                class="fas fa-check"></i></div>
+        <span id="toast-msg" class="font-bold text-sm">Added to basket!</span>
+    </div>
+
+    <!-- Cart Drawer -->
+    <div id="cart-drawer-overlay" class="fixed inset-0 bg-black/60 z-[200] hidden backdrop-blur-md"
+        onclick="toggleCart()"></div>
+    <div id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-[201] shadow-2xl flex flex-col">
+        <div class="p-10 flex justify-between items-center border-b">
+            <h2 class="font-serif text-4xl text-primary font-bold">Your Basket</h2>
+            <button onclick="toggleCart()" class="text-2xl hover:rotate-90 transition-transform"><i
+                    class="fas fa-times"></i></button>
+        </div>
+        <div id="cart-list" class="flex-grow overflow-y-auto p-10 space-y-8 no-scrollbar"></div>
+        <div class="p-10 bg-gray-50 space-y-6">
+            <div class="flex justify-between items-end">
+                <span class="text-gray-400 font-bold uppercase tracking-widest text-[10px]">Subtotal</span>
+                <span id="cart-total" class="text-3xl font-bold text-primary">Rs. 0</span>
+            </div>
+            <button
+                class="w-full bg-primary text-white py-6 rounded-2xl font-bold tracking-[0.2em] shadow-xl hover:bg-black transition-all">CHECKOUT
+                NOW</button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav
+        class="fixed top-0 w-full z-[100] bg-white/90 backdrop-blur-xl border-b border-gray-100 px-10 lg:px-20 py-6 flex justify-between items-center">
+        <div class="flex items-center gap-4 cursor-pointer" onclick="window.scrollTo(0,0)">
+            <div class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center text-accent shadow-xl">
+                <i class="fas fa-crown"></i>
+            </div>
+            <div>
+                <span
+                    class="font-serif text-3xl font-bold text-primary leading-none block uppercase tracking-tighter">Ideal</span>
+                <span class="text-[10px] font-bold text-accent uppercase tracking-[0.4em]">Royal Bakery</span>
+            </div>
+        </div>
+
+        <div class="hidden lg:flex gap-12 font-bold text-gray-500 text-[11px] uppercase tracking-[0.2em]">
+            <a href="#" class="nav-link">Home</a>
+            <a href="#menu" class="nav-link">Specialties</a>
+            <a href="#about" class="nav-link">Legacy</a>
+            <a href="login.html" class="nav-link">Admin</a>
+        </div>
+
+        <div class="flex items-center gap-8">
+            <!-- Search Bar with Suggestions -->
+            <div class="hidden xl:block relative">
+                <input type="text" id="search-input" placeholder="Search sweets..." autocomplete="off"
+                    class="bg-gray-100 border border-gray-200 rounded-xl px-6 py-3 text-xs w-48 focus:w-64 focus:ring-2 focus:ring-accent focus:border-accent transition-all outline-none font-semibold">
+                <i class="fas fa-search absolute right-5 top-3.5 text-gray-300"></i>
+
+                <!-- Suggestions Dropdown -->
+                <div id="search-suggestions"
+                    class="absolute top-full mt-3 right-0 w-80 bg-white rounded-2xl shadow-2xl border border-gray-100 p-4 z-[150]">
+                    <!-- Suggestions injected via JS -->
+                </div>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <button onclick="toggleCart()" class="relative text-white group">
+                    <i class="fas fa-shopping-bag text-2xl transition-transform group-hover:scale-110"></i>
+                    <span id="cart-badge"
+                        class="absolute -top-2 -right-2 w-5 h-5 rounded-full flex items-center justify-center hidden">0</span>
+                </button>
+                <button
+                    class="hidden md:block btn-gold px-8 py-3.5 rounded-xl font-bold text-[10px] tracking-widest shadow-xl">ORDER
+                    ONLINE</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Slider -->
+    <header class="h-screen w-full relative overflow-hidden bg-primary">
+        <div id="hero-slider" class="h-full w-full">
+            <div class="hero-slide absolute inset-0 active">
+                <div class="absolute inset-0 bg-black/40 z-10"></div>
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1600"
+                    class="w-full h-full object-cover">
+                <div class="absolute inset-0 z-20 flex items-center px-10 lg:px-32">
+                    <div class="max-w-4xl space-y-10">
+                        <span
+                            class="bg-accent/30 backdrop-blur-md text-white px-6 py-2 rounded-full font-bold text-[10px] uppercase tracking-[0.5em] border border-white/20">Elite
+                            Heritage</span>
+                        <h1
+                            class="font-serif text-8xl lg:text-[10rem] text-white font-bold leading-none tracking-tighter">
+                            Premium <br> <span class="text-accent">Milk Cake</span></h1>
+                        <p class="text-white/60 text-xl font-medium max-w-xl leading-relaxed">Crafted with secret family
+                            recipes and 100% pure milk. A taste of royalty in every bite.</p>
+                        <div class="flex gap-8">
+                            <button onclick="scrollToSection('menu')"
+                                class="btn-gold px-12 py-5 rounded-2xl font-bold tracking-[0.2em] uppercase text-xs">Explore
+                                Menu</button>
+                            <button onclick="scrollToSection('about')"
+                                class="bg-white/10 backdrop-blur-md text-white px-12 py-5 rounded-2xl font-bold tracking-[0.2em] border border-white/20 hover:bg-white/20 transition-all uppercase text-xs">Our
+                                Story</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-slide absolute inset-0">
+                <div class="absolute inset-0 bg-black/40 z-10"></div>
+                <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=1600"
+                    class="w-full h-full object-cover">
+                <div class="absolute inset-0 z-20 flex items-center px-10 lg:px-32">
+                    <div class="max-w-4xl space-y-10">
+                        <span
+                            class="bg-accent/30 backdrop-blur-md text-white px-6 py-2 rounded-full font-bold text-[10px] uppercase tracking-[0.5em] border border-white/20">Handcrafted
+                            Tradition</span>
+                        <h1
+                            class="font-serif text-8xl lg:text-[10rem] text-white font-bold leading-none tracking-tighter">
+                            Pure Ghee <br> <span class="text-accent">Mithai</span></h1>
+                        <p class="text-white/60 text-xl font-medium max-w-xl leading-relaxed">Authentic sweets made with
+                            pure desi ghee and love. Bringing Faisalabad's soul to you.</p>
+                        <button onclick="scrollToSection('menu')"
+                            class="btn-gold px-12 py-5 rounded-2xl font-bold tracking-[0.2em] uppercase text-xs">View
+                            Collection</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-16 left-10 lg:left-32 z-30 flex gap-6" id="slide-indicators"></div>
+    </header>
+
+    <!-- Categories Filter -->
+    <section class="py-24 bg-white px-10">
+        <div class="max-w-7xl mx-auto text-center mb-16">
+            <h2 class="font-serif text-5xl text-primary font-bold mb-4">Discover Our <span
+                    class="text-accent italic">Range</span></h2>
+            <p class="text-gray-400 font-bold uppercase tracking-[0.3em] text-[10px]">Select a category to filter our
+                royal menu</p>
+        </div>
+        <div class="max-w-7xl mx-auto flex justify-center gap-10 overflow-x-auto no-scrollbar pb-6"
+            id="category-filter-list">
+            <button onclick="filterByCategory('All')"
+                class="filter-btn active flex flex-col items-center gap-5 group shrink-0">
+                <div
+                    class="w-20 h-20 bg-gray-50 rounded-[2.5rem] flex items-center justify-center text-3xl group-hover:bg-primary group-hover:text-white transition-all text-gray-400">
+                    <i class="fas fa-th-large"></i>
+                </div>
+                <span
+                    class="text-[10px] font-bold uppercase tracking-[0.3em] text-gray-400 group-hover:text-primary">All
+                    Items</span>
+            </button>
+            <!-- Injected via JS -->
+        </div>
+    </section>
+
+    <!-- Menu Grid -->
+    <main id="menu" class="py-20 px-10 max-w-7xl mx-auto">
+        <div id="product-grid"
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-12 min-h-[500px]">
+            <!-- Injected via JS -->
+        </div>
+    </main>
+
+    <!-- About Section -->
+    <section id="about" class="py-40 px-10 max-w-7xl mx-auto">
+        <div class="grid lg:grid-cols-2 gap-24 items-center">
+            <div class="relative group">
+                <div
+                    class="absolute -inset-4 bg-accent/20 rounded-[4rem] blur-2xl group-hover:bg-accent/30 transition-all">
+                </div>
+                <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=800"
+                    class="relative w-full h-[650px] object-cover rounded-[3.5rem] shadow-2xl border-8 border-white">
+
+                <div class="absolute -bottom-10 -right-10 w-48 h-48 z-30">
+                    <div class="relative w-full h-full flex items-center justify-center">
+                        <svg class="badge-rotate w-full h-full" viewBox="0 0 100 100">
+                            <path id="circlePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"
+                                fill="transparent" />
+                            <text class="font-bold uppercase tracking-widest text-[9px] fill-primary">
+                                <textPath xlink:href="#circlePath">PROUDLY SERVING FAISALABAD SINCE 1995 •</textPath>
+                            </text>
+                        </svg>
+                        <div
+                            class="absolute inset-8 bg-accent rounded-full flex items-center justify-center text-white shadow-xl">
+                            <i class="fas fa-heart text-2xl animate-pulse"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-12">
+                <span class="text-accent font-bold uppercase tracking-[0.5em] text-[10px]">Legacy Since 1995</span>
+                <h2 class="font-serif text-7xl text-primary font-bold leading-none tracking-tighter">A Tradition of <br>
+                    Pure <span class="text-accent italic">Excellence.</span></h2>
+                <p class="text-xl text-gray-500 font-medium leading-relaxed">
+                    Ideal Sweets & Bakers has been the beacon of quality in Faisalabad for over two decades. We don't
+                    just sell sweets; we deliver memories wrapped in tradition.
+                </p>
+                <div class="grid grid-cols-3 gap-10 pt-10 border-t border-gray-100">
+                    <div>
+                        <h4 class="text-4xl font-bold text-primary">25+</h4>
+                        <p class="text-[9px] font-bold text-gray-400 uppercase tracking-widest mt-2">Years</p>
+                    </div>
+                    <div>
+                        <h4 class="text-4xl font-bold text-primary">100+</h4>
+                        <p class="text-[9px] font-bold text-gray-400 uppercase tracking-widest mt-2">Items</p>
+                    </div>
+                    <div>
+                        <h4 class="text-4xl font-bold text-primary">Pure</h4>
+                        <p class="text-[9px] font-bold text-gray-400 uppercase tracking-widest mt-2">Ingredients</p>
+                    </div>
+                </div>
+                <button
+                    class="btn-refined px-12 py-5 rounded-2xl font-bold tracking-[0.2em] shadow-sm text-xs uppercase">Read
+                    Our Story</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Colorful Footer -->
+    <footer class="bg-gray-50 pt-40 pb-20 px-10 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-accent via-sage to-primary"></div>
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-20 relative z-10">
+            <div class="space-y-10">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center text-accent"><i
+                            class="fas fa-crown"></i></div>
+                    <span class="font-serif text-3xl font-bold text-primary tracking-tight">IDEAL</span>
+                </div>
+                <p class="text-gray-400 font-medium leading-relaxed">Faisalabad's premier destination for artisanal
+                    sweets and gourmet bakery items.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="space-y-10">
+                <h4 class="text-[10px] font-bold uppercase tracking-[0.5em] text-primary">Quick Links</h4>
+                <ul class="space-y-4 text-gray-400 font-bold text-sm">
+                    <li><a href="#" class="hover:text-accent transition-colors">Our Menu</a></li>
+                    <li><a href="#about" class="hover:text-accent transition-colors">Legacy</a></li>
+                    <li><a href="login.html" class="hover:text-accent transition-colors">Admin Dashboard</a></li>
+                </ul>
+            </div>
+
+            <div class="space-y-10">
+                <h4 class="text-[10px] font-bold uppercase tracking-[0.5em] text-primary">Contact Us</h4>
+                <div class="space-y-6 text-gray-400 font-bold text-sm">
+                    <div class="flex gap-4"><i class="fas fa-map-marker-alt text-accent"></i>
+                        <p>Gulberg Main Road, Faisalabad</p>
+                    </div>
+                    <div class="flex gap-4"><i class="fas fa-phone-alt text-accent"></i>
+                        <p>+92 41 1234567</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-10">
+                <h4 class="text-[10px] font-bold uppercase tracking-[0.5em] text-primary">Newsletter</h4>
+                <p class="text-gray-400 text-xs font-bold leading-relaxed">Join our club for sweet updates and special
+                    offers.</p>
+                <div class="relative mt-4 group">
+                    <input type="email" placeholder="Email Address"
+                        class="bg-white border border-gray-200 shadow-sm rounded-xl px-5 py-4 text-xs w-full outline-none focus:ring-2 focus:ring-accent focus:border-accent transition-all pr-16">
+                    <button
+                        class="btn-refined absolute right-2 top-2 bottom-2 px-5 rounded-lg shadow-sm flex items-center justify-center transition-all">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div
+            class="max-w-7xl mx-auto mt-32 pt-16 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center gap-10 text-center">
+            <p class="text-[9px] font-bold text-gray-300 uppercase tracking-[0.5em]">© 2024 Ideal Bakery • Royal
+                Sweetness</p>
+            <div class="flex items-center gap-4 px-8 py-4 bg-white rounded-3xl shadow-sm border border-gray-50">
+                <span class="text-gray-400 text-[10px] font-bold uppercase tracking-widest">Designed by</span>
+                <span class="text-primary font-serif text-2xl font-bold italic tracking-tighter">Code'x Wolfers</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Data ---
+        const initialData = {
+            categories: [
+                { name: 'Milk Cakes', icon: '🥛' },
+                { name: 'Sweets', icon: '🍬' },
+                { name: 'Cakes', icon: '🎂' },
+                { name: 'Biscuits', icon: '🍪' },
+                { name: 'Savories', icon: '🥨' }
+            ],
+            products: [
+                { id: 1, name: 'Royal Milk Cake', price: 1600, category: 'Milk Cakes', img: 'https://images.unsplash.com/photo-1516738901171-8eb4fc13bd20?w=500', tag: 'Royal Signature' },
+                { id: 2, name: 'Saffron Gulab Jamun', price: 1200, category: 'Sweets', img: 'https://images.unsplash.com/photo-1589119908995-c6837fa14848?w=500', tag: 'Pure Ghee' },
+                { id: 3, name: 'Chocolate Fudge', price: 2500, category: 'Cakes', img: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500', tag: 'Premium' },
+                { id: 4, name: 'Butter Cookies', price: 800, category: 'Biscuits', img: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=500', tag: 'Artisan' }
+            ]
+        };
+
+        let siteData;
+        try {
+            siteData = JSON.parse(localStorage.getItem('idealSweetsData'));
+            if (!siteData || !siteData.products || !siteData.categories) throw new Error();
+        } catch (e) {
+            siteData = initialData;
+            localStorage.setItem('idealSweetsData', JSON.stringify(initialData));
+        }
+
+        let cart = JSON.parse(localStorage.getItem('idealCart')) || [];
+        let wishlist = JSON.parse(localStorage.getItem('idealWishlist')) || [];
+        let activeCategory = 'All';
+
+        // --- Slider ---
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+        const indicators = document.getElementById('slide-indicators');
+
+        function initSlider() {
+            slides.forEach((_, i) => {
+                const btn = document.createElement('button');
+                btn.className = `w-12 h-1 bg-white/20 transition-all ${i === 0 ? 'bg-accent w-24' : ''}`;
+                btn.onclick = () => showSlide(i);
+                indicators.appendChild(btn);
+            });
+            setInterval(() => showSlide((currentSlide + 1) % slides.length), 6000);
+        }
+
+        function showSlide(index) {
+            slides.forEach((s, i) => i === index ? s.classList.add('active') : s.classList.remove('active'));
+            indicators.querySelectorAll('button').forEach((b, i) => b.className = `w-12 h-1 transition-all ${i === index ? 'bg-accent w-24' : 'bg-white/20'}`);
+            currentSlide = index;
+        }
+
+        // --- Rendering ---
+        function renderMenu() {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = '';
+
+            const filtered = siteData.products.filter(p =>
+                (activeCategory === 'All' || p.category === activeCategory)
+            );
+
+            filtered.forEach(p => {
+                const isLiked = wishlist.includes(p.id);
+                grid.innerHTML += `
+                    <div class="premium-card group reveal">
+                        <div class="relative h-80 overflow-hidden">
+                            <img src="${p.img}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
+                            <div class="absolute inset-0 bg-primary/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-10">
+                                <button onclick="addToCart(${p.id})" class="btn-gold w-full py-5 rounded-2xl font-bold tracking-widest shadow-2xl uppercase text-[10px]">Add to Basket</button>
+                            </div>
+                            <div class="absolute top-6 left-6 bg-white/90 backdrop-blur px-4 py-1.5 rounded-full shadow-sm">
+                                <span class="text-[8px] font-black text-primary uppercase tracking-widest">${p.tag}</span>
+                            </div>
+                            <button onclick="toggleWish(${p.id})" class="absolute top-6 right-6 w-10 h-10 bg-white/90 backdrop-blur rounded-xl flex items-center justify-center shadow-sm transition-all ${isLiked ? 'text-rose' : 'text-gray-400 hover:text-rose'}">
+                                <i class="${isLiked ? 'fas' : 'far'} fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="p-8 space-y-4">
+                            <span class="text-accent font-bold text-[9px] uppercase tracking-[0.3em]">${p.category}</span>
+                            <h3 class="font-serif text-3xl text-primary font-bold tracking-tight">${p.name}</h3>
+                            <div class="flex justify-between items-end pt-6 border-t border-gray-50">
+                                <p class="text-3xl font-bold text-primary tracking-tighter">Rs. ${p.price}</p>
+                                <div class="flex text-[8px]"><i class="fas fa-star star-gold"></i><i class="fas fa-star star-gold"></i><i class="fas fa-star star-gold"></i><i class="fas fa-star star-gold"></i><i class="fas fa-star star-gold"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            updateUI();
+        }
+
+        function filterByCategory(name) {
+            activeCategory = name;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                const btnName = btn.getAttribute('data-category');
+                if (btnName === name) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+            renderMenu();
+        }
+
+        function initCategories() {
+            const list = document.getElementById('category-filter-list');
+            const allBtn = list.querySelector('.filter-btn');
+            allBtn.setAttribute('data-category', 'All');
+
+            siteData.categories.forEach(cat => {
+                const btn = document.createElement('button');
+                btn.className = 'filter-btn flex flex-col items-center gap-5 group shrink-0';
+                btn.setAttribute('data-category', cat.name);
+                btn.onclick = () => filterByCategory(cat.name);
+                btn.innerHTML = `
+                    <div class="w-20 h-20 bg-gray-50 rounded-[2.5rem] flex items-center justify-center text-3xl group-hover:bg-primary group-hover:text-white transition-all text-gray-400">
+                        ${cat.icon}
+                    </div>
+                    <span class="text-[10px] font-bold uppercase tracking-[0.3em] text-gray-400 group-hover:text-primary">${cat.name}</span>
+                `;
+                list.appendChild(btn);
+            });
+        }
+
+        // --- Logic ---
+        function addToCart(id) {
+            const p = siteData.products.find(x => x.id === id);
+            const exists = cart.find(x => x.id === id);
+            if (exists) exists.qty++; else cart.push({ ...p, qty: 1 });
+            saveCart();
+            renderCart();
+            updateUI();
+            showToast(`${p.name} added to your basket!`);
+        }
+
+        function toggleWish(id) {
+            if (wishlist.includes(id)) wishlist = wishlist.filter(x => x !== id);
+            else wishlist.push(id);
+            localStorage.setItem('idealWishlist', JSON.stringify(wishlist));
+            renderMenu();
+        }
+
+        function toggleCart() {
+            document.getElementById('cart-drawer').classList.toggle('open');
+            document.getElementById('cart-drawer-overlay').classList.toggle('hidden');
+            renderCart();
+        }
+
+        function renderCart() {
+            const list = document.getElementById('cart-list');
+            const totalEl = document.getElementById('cart-total');
+            list.innerHTML = '';
+            let total = 0;
+            cart.forEach((item, i) => {
+                total += item.price * item.qty;
+                list.innerHTML += `<div class="flex items-center gap-6 group">
+                    <img src="${item.img}" class="w-20 h-20 rounded-2xl object-cover shadow-sm">
+                    <div class="flex-grow">
+                        <h4 class="font-serif text-2xl text-primary font-bold">${item.name}</h4>
+                        <p class="text-accent font-bold text-xs">Rs. ${item.price}</p>
+                        <div class="flex items-center gap-4 mt-3">
+                            <button onclick="updateQty(${i}, -1)" class="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center hover:bg-primary hover:text-white transition-all">-</button>
+                            <span class="font-bold text-sm">${item.qty}</span>
+                            <button onclick="updateQty(${i}, 1)" class="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center hover:bg-primary hover:text-white transition-all">+</button>
+                        </div>
+                    </div>
+                    <button onclick="removeItem(${i})" class="text-red-400 hover:text-red-600"><i class="fas fa-trash"></i></button>
+                </div>`;
+            });
+            totalEl.innerText = `Rs. ${total.toLocaleString()}`;
+        }
+
+        function updateQty(i, d) { cart[i].qty += d; if (cart[i].qty < 1) cart.splice(i, 1); saveCart(); renderCart(); updateUI(); }
+        function removeItem(i) { cart.splice(i, 1); saveCart(); renderCart(); updateUI(); }
+        function saveCart() { localStorage.setItem('idealCart', JSON.stringify(cart)); }
+        function updateUI() {
+            const badge = document.getElementById('cart-badge');
+            const count = cart.reduce((a, b) => a + b.qty, 0);
+            badge.innerText = count;
+            badge.classList.toggle('hidden', count === 0);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').innerText = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // --- Search with Suggestions ---
+        const searchInput = document.getElementById('search-input');
+        const searchSuggestions = document.getElementById('search-suggestions');
+
+        searchInput.oninput = () => {
+            const val = searchInput.value.toLowerCase();
+            if (!val) { searchSuggestions.style.display = 'none'; return; }
+
+            const matches = siteData.products.filter(p => p.name.toLowerCase().includes(val)).slice(0, 5);
+            if (matches.length === 0) { searchSuggestions.style.display = 'none'; return; }
+
+            searchSuggestions.innerHTML = matches.map(p => `
+                <div onclick="selectProduct(${p.id})" class="flex items-center gap-4 p-3 hover:bg-gray-50 rounded-xl cursor-pointer transition-all border-b last:border-0 border-gray-50">
+                    <img src="${p.img}" class="w-12 h-12 rounded-lg object-cover">
+                    <div>
+                        <h4 class="font-bold text-xs text-primary">${p.name}</h4>
+                        <p class="text-[10px] text-accent font-bold">Rs. ${p.price}</p>
+                    </div>
+                </div>
+            `).join('');
+            searchSuggestions.style.display = 'block';
+        };
+
+        function selectProduct(id) {
+            const p = siteData.products.find(x => x.id === id);
+            searchInput.value = p.name;
+            searchSuggestions.style.display = 'none';
+            // Filter grid and update UI buttons
+            filterByCategory(p.category);
+            scrollToSection('menu');
+        }
+
+        document.onclick = (e) => { if (!searchInput.contains(e.target)) searchSuggestions.style.display = 'none'; };
+
+        function scrollToSection(id) { document.getElementById(id).scrollIntoView({ behavior: 'smooth' }); }
+
+        window.onload = () => {
+            initSlider();
+            initCategories();
+            renderMenu();
+
+            gsap.registerPlugin(ScrollTrigger);
+            document.querySelectorAll('.reveal').forEach(el => {
+                gsap.to(el, {
+                    scrollTrigger: { trigger: el, start: "top 90%" },
+                    opacity: 1, y: 0, duration: 1.5, ease: "power4.out"
+                });
+            });
+        };
+    </script>
+</body>
+
+</html>

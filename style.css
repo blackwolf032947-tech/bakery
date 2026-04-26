@@ -1,0 +1,102 @@
+/* Earth & Sage Design System */
+:root {
+    --primary: #534B49;   /* Dark Brown */
+    --accent: #C59D67;    /* Gold/Tan */
+    --bg: #F2F1EF;        /* Off-white */
+    --sage: #5E7D73;      /* Sage Green */
+    --text: #534B49;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+    background-color: var(--bg);
+    color: var(--text);
+}
+
+.font-serif {
+    font-family: 'Cormorant Garamond', serif;
+}
+
+/* Glassmorphism Refinement */
+.glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px 0 rgba(83, 75, 73, 0.05);
+}
+
+.category-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+/* Button System */
+.btn-gold {
+    background-color: var(--accent);
+    color: white;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.btn-gold:hover {
+    background-color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(83, 75, 73, 0.15);
+}
+
+.btn-sage {
+    background-color: var(--sage);
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.btn-sage:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+/* Navigation */
+.nav-link {
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: var(--accent);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--accent);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* Smooth Scrolling */
+section {
+    scroll-margin-top: 100px;
+}
+
+/* Animations */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+.float {
+    animation: float 4s ease-in-out infinite;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+}
